@@ -1,4 +1,5 @@
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -9,23 +10,23 @@ jobs:
     permissions:
       contents: write
     steps:
-    - uses: actions/checkout@v7.0.1
-    - uses: actions/setup-python@v7.1.0
-      with:
-        python-version: '3.x'
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.x'
 
-    - run: sudo locale-gen de_DE.UTF-8
+      - run: sudo locale-gen de_DE.UTF-8
 
-    - name: generate glossar.html
-      run: LC_ALL="de_DE.UTF-8" python generate.py > glossar.html
+      - name: generate glossar.html
+        run: LC_ALL="de_DE.UTF-8" python generate.py > glossar.html
 
-    - name: publish glossar.html as a release asset
-      uses: ncipollo/release-action@v1
-      with:
-        artifacts: "glossar.html"
-        token: ${{ secrets.GITHUB_TOKEN }}
-        tag: "latest"
-        allowUpdates: true
+      - name: publish glossar.html as a release asset
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: 'glossar.html'
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag: 'latest'
+          allowUpdates: true
 
-    - name: notify the website about the new version
-      run: sleep 2 && curl https://kub-berlin.org/glossar/update.php
+      - name: notify the website about the new version
+        run: sleep 2 && curl https://kub-berlin.org/glossar/update.php
