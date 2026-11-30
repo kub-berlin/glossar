@@ -9,8 +9,10 @@ jobs:
     permissions:
       contents: write
     steps:
-    - uses: actions/checkout@v2
-    - uses: actions/setup-python@v2
+    - uses: actions/checkout@v7.0.1
+    - uses: actions/setup-python@v7.1.0
+      with:
+        python-version: '3.x'
 
     - run: sudo locale-gen de_DE.UTF-8
 
